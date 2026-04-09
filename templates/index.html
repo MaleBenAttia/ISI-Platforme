@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🍄 GRAND PRIX MARIO KART 🏁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: radial-gradient(circle at 20% 30%, #0a2f0a, #030303);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Éléments Mario en arrière-plan */
+        body::before {
+            content: "🍄 ⭐ 🧱 🍄 ⭐ 🧱";
+            position: fixed;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            font-size: 40px;
+            opacity: 0.08;
+            text-align: center;
+            pointer-events: none;
+            white-space: nowrap;
+            animation: scrollBg 30s linear infinite;
+        }
+
+        @keyframes scrollBg {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* HEADER */
+        .mario-header {
+            background: linear-gradient(135deg, #e52525, #8b0000);
+            border-bottom: 6px solid #ffd700;
+            border-radius: 30px 30px 0 0;
+            padding: 20px 30px;
+            text-align: center;
+            box-shadow: 0 10px 0 #4a0000, 0 0 20px rgba(255,215,0,0.5);
+            margin-bottom: 20px;
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #ffd700;
+            text-shadow: 5px 5px 0 #b22222, 0 0 10px #ffaa00;
+            letter-spacing: 2px;
+        }
+
+        .connection-badge {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: #1e1e1e;
+            border: 2px solid #ffd700;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #555;
+            transition: 0.2s;
+        }
+        .status-dot.connected {
+            background: #2ecc2e;
+            box-shadow: 0 0 8px #2ecc2e;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* LAYOUT PRINCIPAL */
+        .main-grid {
+            max-width: 1300px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid { grid-template-columns: 1fr; }
+        }
+
+        /* CARTES */
+        .card {
+            background: rgba(20, 20, 30, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.6);
+        }
+
+        .card-title {
+            font-size: 14px;
+            color: #ffd700;
+            border-bottom: 2px dashed #ffd700;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* PISTE */
+        .track-card {
+            grid-column: span 2;
+            background: #1a2a1a;
+            border: 4px solid #d4af37;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+        }
+
+        .track-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        svg#raceTrack {
+            width: 100%;
+            max-width: 700px;
+            filter: drop-shadow(0 0 8px gold);
+        }
+
+        /* BOUTONS */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.1s linear;
+            box-shadow: 0 6px 0 #3a3a3a;
+            flex: 1;
+            text-align: center;
+        }
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #3a3a3a;
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 6px 0 #1e6b3e;
+        }
+        .btn-dq {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            box-shadow: 0 6px 0 #a04000;
+        }
+        .btn-reset {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            box-shadow: 0 6px 0 #1f618d;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        /* CHRONO */
+        .lap-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .lap-item {
+            background: #2c2c3a;
+            border-radius: 16px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 6px solid #ffd700;
+            transition: all 0.2s;
+        }
+        .lap-item.active {
+            background: #3e3e5e;
+            border-left-color: #ffaa00;
+            box-shadow: 0 0 12px rgba(255,215,0,0.4);
+            transform: scale(1.02);
+        }
+        .lap-item.finished {
+            border-left-color: #2ecc71;
+            background: #2a4a2a;
+        }
+        .lap-time {
+            font-size: 18px;
+            color: #f1c40f;
+        }
+        .total-score {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 36px;
+            color: #ffd700;
+            text-shadow: 0 0 8px red;
+        }
+
+        /* LOGS */
+        .log-box {
+            height: 160px;
+            overflow-y: auto;
+            background: #0a0a0e;
+            border-radius: 20px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 10px;
+            color: #0f0;
+            border: 1px solid #ffd700;
+        }
+
+        /* MODALS */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .defeat-modal {
+            background: linear-gradient(145deg, #8b0000, #4a0000);
+            border: 6px solid #ffaa00;
+            border-radius: 50px;
+            padding: 30px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: shake 0.4s ease-in-out;
+        }
+        .victory-modal {
+            background: radial-gradient(circle at top, #f7d44a, #b8860b);
+            border: 8px solid #fff;
+            border-radius: 60px;
+            padding: 30px;
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes shake {
+            0%,100%{ transform: translateX(0); }
+            25%{ transform: translateX(-8px); }
+            75%{ transform: translateX(8px); }
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .victory-title {
+            font-size: 32px;
+            color: #fff;
+            text-shadow: 3px 3px 0 #a0522d;
+        }
+        .stats-grid {
+            background: rgba(0,0,0,0.5);
+            border-radius: 30px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .stats-grid p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        .btn-modal {
+            font-family: 'Press Start 2P', cursive;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        footer {
+            margin-top: 30px;
+            font-size: 9px;
+            color: #aaa;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mario-header">
+    <h1>🍄 GRAND PRIX MARIO KART 🏁</h1>
+    <div class="connection-badge">
+        <div id="status-dot" class="status-dot"></div>
+        <span id="connection-status">CONNEXION...</span>
+    </div>
+</div>
+
+<div class="main-grid">
+    <!-- Piste -->
+    <div class="track-card card">
+        <div class="track-container">
+            <svg id="raceTrack" viewBox="0 0 500 300">
+                <defs>
+                    <linearGradient id="trackColor" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#654321" />
+                        <stop offset="100%" stop-color="#8B5A2B" />
+                    </linearGradient>
+                </defs>
+                <!-- Circuit -->
+                <path d="M 80 150 C 80 40, 420 40, 420 150 C 420 260, 80 260, 80 150" fill="none" stroke="url(#trackColor)" stroke-width="40" stroke-linecap="round"/>
+                <path d="M 80 150 C 80 40, 420 40, 420 150 C 420 260, 80 260, 80 150" fill="none" stroke="#ffd700" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+                <rect x="60" y="130" width="35" height="40" fill="white" rx="6"/>
+                <text x="70" y="155" fill="black" font-size="16" font-weight="bold">🚩</text>
+                <g id="robotKart" transform="translate(80,150)">
+                    <rect x="-18" y="-12" width="36" height="24" fill="#E52525" stroke="#FFD700" stroke-width="2" rx="4"/>
+                    <circle cx="-12" cy="-14" r="5" fill="#111"/><circle cx="12" cy="-14" r="5" fill="#111"/>
+                    <circle cx="-10" cy="14" r="6" fill="#333" stroke="#FFD700" stroke-width="1.5"/>
+                    <circle cx="10" cy="14" r="6" fill="#333" stroke="#FFD700" stroke-width="1.5"/>
+                    <circle cx="0" cy="-4" r="7" fill="#FFDAB9"/>
+                    <rect x="-6" y="0" width="12" height="8" fill="#FFD700" rx="2"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Commandes -->
+    <div class="card">
+        <div class="card-title"><i class="fas fa-gamepad"></i> COMMANDES</div>
+        <div class="btn-group">
+            <button class="btn btn-start" id="btnStart" onclick="sendStart()"><i class="fas fa-play"></i> START</button>
+            <button class="btn btn-dq" id="btnDq" onclick="sendDq()" disabled><i class="fas fa-skull-crossbones"></i> DISQUALIFIER</button>
+            <button class="btn btn-reset" onclick="resetAll()"><i class="fas fa-undo-alt"></i> RESET</button>
+        </div>
+        <div style="text-align:center; margin-top:20px;">
+            <div id="main-status-text" style="color:#ffd700; font-size:13px;">🎮 PRÊT À DÉMARRER</div>
+            <div id="status-subtext" style="color:#aaa; font-size:9px; margin-top:8px;">En attente du signal</div>
+        </div>
+    </div>
+
+    <!-- Chrono détaillé -->
+    <div class="card">
+        <div class="card-title"><i class="fas fa-stopwatch"></i> TEMPS PAR TOUR</div>
+        <div class="lap-list">
+            <div class="lap-item" id="row-t1"><span>🏁 TOUR 1</span><span class="lap-time" id="val-t1">-- ms</span></div>
+            <div class="lap-item" id="row-t2"><span>🏁 TOUR 2</span><span class="lap-time" id="val-t2">-- ms</span></div>
+            <div class="lap-item" id="row-t3"><span>🏁 TOUR 3</span><span class="lap-time" id="val-t3">-- ms</span></div>
+        </div>
+        <div class="total-score">
+            <div style="font-size:12px;">TOTAL</div>
+            <span id="val-total">0</span> ms
+        </div>
+    </div>
+
+    <!-- Logs -->
+    <div class="card log-box" id="log-container">
+        <div class="log-entry"><span>[🍄]</span> Système prêt – Grand Prix Mario Kart</div>
+    </div>
+</div>
+
+<!-- MODAL DISQUALIFICATION -->
+<div id="dq-modal" class="modal-overlay">
+    <div class="defeat-modal">
+        <i class="fas fa-ban" style="font-size:60px; color:#ffaa00;"></i>
+        <h2 style="color:white;">DISQUALIFIÉ !</h2>
+        <div style="background:#2c2c2c; border-radius:20px; padding:15px; margin:20px 0;">
+            <p>🏁 Tour au moment de la disq : <strong id="dq-lap">-</strong></p>
+            <p>⏱️ Temps total : <strong id="dq-total">-</strong> ms</p>
+            <p>🏎️ Tour 1 : <strong id="dq-t1">-</strong> ms</p>
+            <p>🏎️ Tour 2 : <strong id="dq-t2">-</strong> ms</p>
+            <p>🏎️ Tour 3 : <strong id="dq-t3">-</strong> ms</p>
+        </div>
+        <button class="btn-modal" onclick="closeModals()">FERMER</button>
+    </div>
+</div>
+
+<!-- MODAL VICTOIRE (avec tous les temps) -->
+<div id="victory-modal" class="modal-overlay">
+    <div class="victory-modal">
+        <i class="fas fa-trophy" style="font-size:70px; color:#ffd700; text-shadow:2px 2px 0 #b8860b;"></i>
+        <div class="victory-title">⭐ VICTOIRE ! ⭐</div>
+        <div class="stats-grid">
+            <p>🏁 TOUR 1 : <strong id="victory-t1">--</strong> ms</p>
+            <p>🏁 TOUR 2 : <strong id="victory-t2">--</strong> ms</p>
+            <p>🏁 TOUR 3 : <strong id="victory-t3">--</strong> ms</p>
+            <hr style="border-color:#ffd700;">
+            <p>🏆 TEMPS TOTAL : <strong id="final-time-display">0</strong> ms</p>
+        </div>
+        <button class="btn-modal" onclick="closeModals()">CONTINUER</button>
+    </div>
+</div>
+
+<footer>🍄 MARIO KART GRAND PRIX – Piloté par MQTT & Flask 🏁</footer>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
